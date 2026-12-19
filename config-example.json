@@ -1,0 +1,20 @@
+{
+  "warn_avail_gb": 150.0,
+  "warn_daily_drop_gb": 10.0,
+  "min_dup_mb": 20,
+  "min_installer_mb": 50,
+  "min_giant_git_mb": 500,
+  "min_multi_video_count": 4,
+  "min_multi_video_total_mb": 500,
+  "whitelist_paths": [
+    "~/.cache",
+    "~/Pictures",
+    "~/Library",
+    "~/Applications"
+  ],
+  "roots": [
+    "~/Downloads",
+    "~/Movies",
+    "~/Projects"
+  ]
+}
