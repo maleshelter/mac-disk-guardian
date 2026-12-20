@@ -8,7 +8,7 @@
 
 把下面这段话发给能操作本机文件的 Claude Code、Codex、Cursor 或反重力。
 
-> 请从 https://github.com/maleshelter/mac-disk-guardian 安装 v1.0.0 到当前助手的个人 Skill 目录。先检查 README 和脚本，保留 SKILL.md、scripts、references 的相对路径。已有同名版本先告诉我，别覆盖。安装后先只看可用空间，不扫描其他目录。
+> 请从 https://github.com/maleshelter/mac-disk-guardian 安装 v1.1.0 到当前助手的个人 Skill 目录。先检查 README 和脚本，保留 SKILL.md、scripts、references 的相对路径。已有同名版本先告诉我，别覆盖。安装后先只看可用空间，不扫描其他目录。
 
 没有本机执行能力的聊天窗口无法检查你的电脑。也可以下载仓库 ZIP，解压后在含有 SKILL.md 的目录打开终端。
 
@@ -24,20 +24,25 @@
 python3 -IB scripts/disk_audit.py
 python3 -IB scripts/disk_audit.py --root ~/Movies
 python3 -IB scripts/disk_audit.py --root ~/Movies --root ~/Downloads --compare --json
+# 生成离线可视化勾选看板（HTML 交互版 + 极简可点 Markdown 表格，纯只读不删改任何文件）
+python3 -IB scripts/disk_audit.py --root ~/Movies --json | python3 -IB scripts/render_cleanup_board.py --audit-json - --out-html ./cleanup_board.html --out-md ./cleanup_list.md
 ```
+
+请为 HTML 和 Markdown 指定新的输出路径。已有文件不会被覆盖。报告与复制的清单含本机路径，请勿公开。体检结果默认不勾选，勾选只生成核对清单。
 
 ## 怎么读结果
 
-看到「多视频目录」先核对成片和原片。看到「历史仓库」先核对版本记录。内容相同的两份视频可能共用存储块。目录估算、文件逻辑大小和实际可用空间口径不同，不能相加。扫描期间无法访问的内容可能漏计。
+- **3 层金字塔可视化勾选看板（v1.1.0 新增）**：用浏览器打开生成的 `cleanup_board.html`——**第 1 层**看一句话结论与 3 张实测数卡；**第 2 层**按结果展示最多 4 张大类决策卡（体积占比条 + 一句话建议 + 整类勾选框），10 秒即可拍板并点底部「复制勾选清单（仅核对）」；**第 3 层**默认折叠，需要核对单条时再点「展开明细 ▾」看图片缩略图、原地播放视频并单行微调（与大类勾选框双向联动）。
+- 看到「多视频目录」先核对成片和原片。看到「历史仓库」先核对版本记录。内容相同的两份视频可能共用存储块。目录估算、文件逻辑大小和实际可用空间口径不同，不能相加。扫描期间无法访问的内容可能漏计。
 
 用 `--homes` 可额外列出其他用户目录名称，不读取其中的文件。目录存在不代表账号已注销。用 `--config` 指定改好的 [配置示例](references/config-example.json)，数字阈值按 MiB、GiB 计。示例会扫描其中列出的目录，先改为本机存在且愿意检查的目录。
 
 ## 每天看一次变化
 
-脚本只向终端输出，不保存报告，不安装定时任务。可以让已有的本地调度工具每天 9 点运行相同命令，由调度工具在你认可的位置单独保存 JSON。下一次加上 `--previous 昨天的报告.json` 对比可用空间和相同目录的变化。两次请使用同一台设备、磁盘和检查范围。详见[归档和巡检说明](references/cloud-setup.md)。
+体检脚本只向终端输出，不保存报告，不安装定时任务。可以让已有的本地调度工具每天 9 点运行相同命令，由调度工具在你认可的位置单独保存 JSON。下一次加上 `--previous 昨天的报告.json` 对比可用空间和相同目录的变化。两次请使用同一台设备、磁盘和检查范围。详见[归档和巡检说明](references/cloud-setup.md)。
 
 ## 隐私和限制
 
 脚本不联网、不上传、不删改文件，不需要管理员权限。macOS 可能限制部分目录，拒绝授权时可改选其他位置。只选已下载到本机的目录，部分网盘可能在文件被读取时自行下载。默认跳过图库包、常用依赖目录和符号链接。报告可能包含文件名和路径，请勿直接公开。使用在线 AI 助手时，先核实其数据处理设置，或在本地终端单独运行。
 
-夏妮 AI 片场 · v1.0.0
+v1.1.0
